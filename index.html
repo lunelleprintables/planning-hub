@@ -446,6 +446,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<section class="books" id="substack" aria-labelledby="substack-h" style="padding-top:0;">
+  <div class="wrap">
+    <article class="book c-timer" style="max-width:680px;margin:0 auto;">
+      <div class="book-top">
+        <span class="tag">free letters</span>
+      </div>
+      <h2 id="substack-h" style="font-size:clamp(1.25rem,2.4vw,1.6rem);margin:6px 0 8px;">Two quiet letters a month over tea</h2>
+      <p>Notes on late-diagnosed AuDHD, monotropism, sensory pacing, and building gentler days. No spam, no hustle.</p>
+      <a class="btn" href="https://lunelleaudhd.substack.com/?utm_source=planning_hub&utm_medium=site&utm_campaign=substack" target="_blank" rel="noopener">Read on Substack</a>
+    </article>
+  </div>
+</section>
+
 <section class="close">
   <div class="wrap">
     <h2>Whatever energy you have today is enough.</h2>
@@ -460,7 +473,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <a class="brand" href="#top"><span class="face" role="img" aria-label="Lunelle"></span>Lunelle</a>
     <span>Gentle tools for neurodivergent minds</span>
-    <a href="https://instagram.com/lunelle.near">Instagram</a> · <a href="https://www.threads.com/@lunelle.near">Threads</a>
+    <a href="https://instagram.com/lunelle.near">Instagram</a> · <a href="https://www.threads.com/@lunelle.near">Threads</a> · <a href="https://lunelleaudhd.substack.com/?utm_source=planning_hub&utm_medium=footer&utm_campaign=substack" target="_blank" rel="noopener">Substack</a>
     <p class="fine">&copy; 2026 Lunelle. Made with gentle care. Lunelle planners are planning and self-awareness tools, not medical or therapy advice.</p>
   </div>
 </footer>
@@ -491,6 +504,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <script>
 (function(){
+  var refCamp='',refMed='',refSrc='';
+  try{
+    var sp=new URLSearchParams(location.search);
+    refSrc=sp.get('utm_source')||'';
+    refMed=sp.get('utm_medium')||'';
+    refCamp=sp.get('utm_campaign')||'';
+    if(refSrc==='free_pdf'||refSrc==='gumroad'){
+      sessionStorage.setItem('lunelle_ref_utm',JSON.stringify({s:refSrc,m:refMed,c:refCamp}));
+    }else{
+      var saved=sessionStorage.getItem('lunelle_ref_utm');
+      if(saved){var p=JSON.parse(saved);refSrc=p.s||'';refMed=p.m||'';refCamp=p.c||'';}
+    }
+    if(refCamp&&(refSrc==='free_pdf'||refSrc==='gumroad')){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'pdf_landing',ref_source:refSrc,pdf_medium:refMed,pdf_campaign:refCamp});
+      if(typeof window.clarity==='function'){
+        window.clarity('set','ref_source',refSrc);
+        window.clarity('set','pdf_medium',refMed);
+        window.clarity('set','pdf_campaign',refCamp);
+      }
+    }
+  }catch(err){}
   document.addEventListener('click',function(e){
     var stateBtn=e.target&&e.target.closest?e.target.closest('.state[data-state], [data-open]'):null;
     if(stateBtn){
@@ -509,6 +544,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var href=a.getAttribute('href')||'';
     var platform=/gumroad\.com/i.test(href)?'gumroad':(/lava\.top/i.test(href)?'lava_top':(/lunelleprintables\.github\.io/i.test(href)?'landing':''));
     if(!platform)return;
+    if((platform==='gumroad'||platform==='lava_top')&&refCamp){
+      try{
+        var outU=new URL(href,location.href);
+        var curC=outU.searchParams.get('utm_content')||'';
+        if(curC.indexOf('__from_')===-1){
+          outU.searchParams.set('utm_content',(curC?curC+'__from_':'from_')+refCamp);
+          href=outU.toString();
+          a.setAttribute('href',href);
+        }
+      }catch(err){}
+    }
     var product='';
     var section='';
     try{
